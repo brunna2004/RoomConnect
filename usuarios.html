@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <!-- Configura a página para funcionar corretamente em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Meu Sistema</title>
+    <!-- BOOTSTRAP CSS Responsável pelos componentes, grid e classes visuais. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS Biblioteca utilizada para os ícones da interface. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  </head>
+  <body class="bg-light">
+    <!-- ESTRUTURA PRINCIPAL container-fluid ocupa toda a largura disponível. -->
+    <div class="container-fluid">
+      <!-- row cria uma linha do Grid System. min-vh-100 garante altura mínima de 100% da tela. -->
+      <div class="row min-vh-100">
+        <!-- MENU LATERAL Responsividade: col-12  -> ocupa toda a largura no celular col-md-3 -> ocupa 3 das 12 -->
+        <!-- colunas em telas médias col-lg-2 -> ocupa 2 das 12 colunas em telas grandes -->
+        <aside class="col-12 col-md-3 col-lg-2 bg-dark text-white p-3">
+          <!-- Identificação do sistema -->
+          <div class="d-flex align-items-center mb-4">
+            <i class="bi bi-layers-fill fs-3 text-primary me-2"></i>
+            <h1 class="h4 mb-0">Meu Sistema</h1>
+          </div>
+          <!-- LINKS DE NAVEGAÇÃO flex-column organiza os links verticalmente. -->
+          <nav class="nav nav-pills flex-column gap-2">
+            <!-- Link para a página inicial -->
+            <a class="nav-link text-white" href="home.html"><i class="bi bi-house-door me-2"></i>Início</a>
+            <!-- active indica que esta é a página atualmente selecionada. -->
+            <a class="nav-link active" href="usuarios.html"><i class="bi bi-people me-2"></i>Usuários</a>
+          </nav>
+          <!-- Separação visual -->
+          <hr class="border-secondary">
+          <!-- Botão para retornar à página de login -->
+          <a href="login.html" class="btn btn-outline-light w-100 mt-3"><i class="bi bi-box-arrow-left me-2"></i>Sair</a>
+        </aside>
+        <!-- CONTEÚDO PRINCIPAL col-12   -> celular col-md-9 -> tablet col-lg-10 -> computador -->
+        <main class="col-12 col-md-9 col-lg-10 p-0">
+          <!-- BARRA SUPERIOR -->
+          <header class="navbar bg-white border-bottom px-4 py-3">
+            <!-- Nome da página -->
+            <h2 class="h5 mb-0">Usuários</h2>
+            <!-- Identificação do usuário logado -->
+            <div class="d-flex align-items-center"><i class="bi bi-person-circle fs-4 text-primary me-2"></i><span>Ana Duarte</span></div>
+          </header>
+          <!-- ÁREA DE CONTEÚDO -->
+          <div class="p-4">
+            <!-- TÍTULO DA PÁGINA -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="h3 mb-1">Usuários cadastrados</h2>
+                <p class="text-secondary mb-0">Consulte e gerencie os usuários do sistema.</p>
+              </div>
+              <!-- Botão que abre o modal de cadastro. data-bs-toggle="modal" informa ao Bootstrap que será aberto um -->
+              <!-- modal. data-bs-target informa qual modal deve ser aberto. -->
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovoUsuario"><i class="bi bi-person-plus me-2"></i>Novo usuário</button>
+            </div>
+            <!-- FILTROS Permitem pesquisar usuários e selecionar apenas usuários ativos ou inativos. -->
+            <section class="card border-0 shadow-sm mb-4">
+              <div class="card-body p-4">
+                <!-- Grid dos filtros -->
+                <div class="row g-3 align-items-end">
+                  <!-- CAMPO DE PESQUISA -->
+                  <div class="col-12 col-lg-8">
+                    <label for="filtro" class="form-label">Pesquisar usuário</label>
+                    <!-- input-group permite agrupar o ícone e o campo de pesquisa. -->
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      <input type="search" class="form-control" id="filtro" placeholder="Digite o nome, e-mail ou CPF">
+                    </div>
+                  </div>
+                  <!-- FILTRO POR SITUAÇÃO -->
+                  <div class="col-12 col-md-8 col-lg-3">
+                    <label for="situacao" class="form-label">Situação</label>
+                    <select class="form-select" id="situacao">
+                      <option value="todos">Todos</option>
+                      <option value="ativo">Ativos</option>
+                      <option value="inativo">Inativos</option>
+                    </select>
+                  </div>
+                  <!-- BOTÃO LIMPAR FILTROS -->
+                  <div class="col-12 col-md-4 col-lg-1"><button class="btn btn-outline-secondary w-100" id="limparFiltro"><i class="bi bi-x-lg"></i></button></div>
+                </div>
+              </div>
+            </section>
+            <!-- TABELA DE USUÁRIOS A estrutura da tabela é criada no HTML, mas os usuários serão adicionados pelo JavaScript. -->
+            <section class="card border-0 shadow-sm">
+              <!-- Cabeçalho do card -->
+              <div class="card-header bg-white d-flex justify-content-between align-items-center px-4 py-3">
+                <h3 class="h5 mb-0">Lista de usuários</h3>
+                <!-- Quantidade de usuários encontrados -->
+                <span class="badge text-bg-primary" id="quantidadeUsuarios">0 usuários</span>
+              </div>
+              <div class="card-body p-0">
+                <!-- table-responsive permite rolagem horizontal quando a tabela não cabe na tela. -->
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <!-- Cabeçalho da tabela -->
+                    <thead class="table-light">
+                      <tr>
+                        <th class="px-4">Nome</th>
+                        <th>E-mail</th>
+                        <th>CPF</th>
+                        <th>Situação</th>
+                        <th class="text-center">Ações</th>
+                      </tr>
+                    </thead>
+                    <!-- O JavaScript adicionará os usuários dentro deste tbody. -->
+                    <tbody id="tabelaUsuarios"></tbody>
+                  </table>
+                </div>
+                <!-- MENSAGEM DE NENHUM RESULTADO d-none mantém esta mensagem escondida. O JavaScript irá exibi-la quando necessário. -->
+                <div class="text-center p-5 d-none" id="semResultado">
+                  <i class="bi bi-search fs-1 text-secondary"></i>
+                  <h4 class="h5 mt-3">Nenhum usuário encontrado</h4>
+                  <p class="text-secondary mb-0">Verifique os filtros utilizados.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- MODAL - NOVO USUÁRIO Janela utilizada para cadastrar um novo usuário. -->
+    <div class="modal fade" id="modalNovoUsuario" tabindex="-1">
+      <!-- Centraliza o modal na tela -->
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <!-- CABEÇALHO DO MODAL -->
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title"><i class="bi bi-person-plus text-primary me-2"></i>Novo usuário</h5>
+              <small class="text-secondary">Preencha os dados do novo usuário.</small>
+            </div>
+            <!-- Fecha o modal -->
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <!-- CAMPOS DO FORMULÁRIO -->
+          <div class="modal-body">
+            <!-- Nome -->
+            <div class="mb-3">
+              <label for="novoNome" class="form-label">Nome completo</label>
+              <input type="text" class="form-control" id="novoNome" placeholder="Digite o nome completo">
+            </div>
+            <!-- E-mail -->
+            <div class="mb-3">
+              <label for="novoEmail" class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="novoEmail" placeholder="nome@email.com">
+            </div>
+            <!-- CPF -->
+            <div class="mb-3">
+              <label for="novoCpf" class="form-label">CPF</label>
+              <input type="text" class="form-control" id="novoCpf" placeholder="000.000.000-00">
+            </div>
+            <!-- Situação -->
+            <div class="mb-3">
+              <label for="novaSituacao" class="form-label">Situação</label>
+              <select class="form-select" id="novaSituacao">
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+          <!-- BOTÕES DO MODAL -->
+          <div class="modal-footer">
+            <!-- Fecha o modal sem cadastrar -->
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <!-- JavaScript irá capturar o clique -->
+            <button class="btn btn-primary" id="salvarNovoUsuario"><i class="bi bi-check-lg me-1"></i>Cadastrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MODAL - EDITAR USUÁRIO Recebe os dados do usuário selecionado e permite alterar suas informações. -->
+    <div class="modal fade" id="modalEditar" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <!-- CABEÇALHO -->
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title"><i class="bi bi-pencil-square text-primary me-2"></i>Editar usuário</h5>
+              <small class="text-secondary">Altere os dados do usuário.</small>
+            </div>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <!-- CAMPOS DE EDIÇÃO -->
+          <div class="modal-body">
+            <!-- Campo oculto utilizado para guardar o ID do usuário que está sendo editado. -->
+            <input type="hidden" id="editarId">
+            <!-- Nome -->
+            <div class="mb-3">
+              <label for="editarNome" class="form-label">Nome completo</label>
+              <input type="text" class="form-control" id="editarNome">
+            </div>
+            <!-- E-mail -->
+            <div class="mb-3">
+              <label for="editarEmail" class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="editarEmail">
+            </div>
+            <!-- CPF -->
+            <div class="mb-3">
+              <label for="editarCpf" class="form-label">CPF</label>
+              <input type="text" class="form-control" id="editarCpf">
+            </div>
+            <!-- Situação -->
+            <div class="mb-3">
+              <label for="editarSituacao" class="form-label">Situação</label>
+              <select class="form-select" id="editarSituacao">
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+          <!-- BOTÕES -->
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button class="btn btn-primary" id="salvarEdicao"><i class="bi bi-check-lg me-1"></i>Salvar alterações</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- BOOTSTRAP JAVASCRIPT Necessário para componentes interativos, como os modais. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script>
+      // DADOS DOS USUÁRIOS: array demonstrativo que futuramente pode vir de um banco de dados ou API.
+      let usuarios = [
+          { id: 1, nome: "Brunna Franco", email: "ana@email.com", cpf: "023.172.483.77", situacao: "ativo" },
+          { id: 2, nome: "Igor Franco", email: "Igorfranco@email.com", cpf: "023.453.189.77", situacao: "ativo" },
+          { id: 3, nome: "Lucas rodrigues", email: "Lucasrodrigues@email.com", cpf: "023.477.876.77", situacao: "inativo" }
+      ];
+
+      // ELEMENTOS DA PÁGINA: referências aos elementos HTML manipulados pelo JavaScript.
+      const tabelaUsuarios = document.getElementById("tabelaUsuarios");
+      const filtro = document.getElementById("filtro");
+      const situacao = document.getElementById("situacao");
+      const limparFiltro = document.getElementById("limparFiltro");
+      const quantidadeUsuarios = document.getElementById("quantidadeUsuarios");
+      const semResultado = document.getElementById("semResultado");
+
+      // MOSTRAR USUÁRIOS: monta dinamicamente as linhas e atualiza o total encontrado.
+      function mostrarUsuarios(lista) {
+          // Limpa a tabela antes de desenhar os resultados e ajusta o contador.
+          tabelaUsuarios.innerHTML = "";
+          quantidadeUsuarios.textContent = `${lista.length} usuário${lista.length !== 1 ? "s" : ""}`;
+
+          // Sem resultados: exibe o aviso e encerra a função.
+          if (lista.length === 0) {
+              semResultado.classList.remove("d-none");
+              return;
+          }
+          semResultado.classList.add("d-none"); // Oculta a mensagem se existem usuários.
+
+          // forEach percorre cada usuário e cria uma linha de tabela.
+          lista.forEach(usuario => {
+              // Define a aparência da situação conforme o status do usuário.
+              const badge = usuario.situacao === "ativo"
+                  ? '<span class="badge text-bg-success">Ativo</span>'
+                  : '<span class="badge text-bg-secondary">Inativo</span>';
+
+              const linha = document.createElement("tr");
+              // Template String (` `) incorpora o HTML e os dados do usuário.
+              linha.innerHTML = `
+                  <td class="px-4"><i class="bi bi-person-circle text-primary me-2"></i><strong>${usuario.nome}</strong></td>
+                  <td>${usuario.email}</td>
+                  <td>${usuario.cpf}</td>
+                  <td>${badge}</td>
+                  <td class="text-center">
+                      <!-- Botão Editar -->
+                      <button class="btn btn-sm btn-outline-primary me-1" onclick="editarUsuario(${usuario.id})"><i class="bi bi-pencil"></i></button>
+                      <!-- Botão Excluir -->
+                      <button class="btn btn-sm btn-outline-danger" onclick="excluirUsuario(${usuario.id})"><i class="bi bi-trash"></i></button>
+                  </td>
+              `;
+              tabelaUsuarios.appendChild(linha); // Adiciona a linha ao <tbody>.
+          });
+      }
+
+      // FILTRAR USUÁRIOS: busca por nome, e-mail ou CPF e aplica o filtro de situação.
+      function filtrarUsuarios() {
+          const texto = filtro.value.toLowerCase().trim(); // Normaliza a pesquisa digitada.
+          const status = situacao.value;
+
+          const resultado = usuarios.filter(usuario => {
+              const correspondeTexto = usuario.nome.toLowerCase().includes(texto) || usuario.email.toLowerCase().includes(texto) || usuario.cpf.includes(texto);
+              const correspondeSituacao = status === "todos" || usuario.situacao === status;
+              return correspondeTexto && correspondeSituacao; // Ambos os filtros devem ser atendidos.
+          });
+          mostrarUsuarios(resultado);
+      }
+
+      // EVENTOS DOS FILTROS: pesquisar ao digitar e atualizar quando a situação mudar.
+      filtro.addEventListener("input", filtrarUsuarios);
+      situacao.addEventListener("change", filtrarUsuarios);
+
+      // LIMPAR FILTROS: restaura o texto, a situação e a lista completa.
+      limparFiltro.addEventListener("click", function () {
+          filtro.value = "";
+          situacao.value = "todos";
+          mostrarUsuarios(usuarios);
+      });
+
+      // CADASTRAR NOVO USUÁRIO: obtém os dados do modal, valida e atualiza a lista.
+      document.getElementById("salvarNovoUsuario").addEventListener("click", function () {
+          // Captura os dados informados no formulário.
+          const nome = document.getElementById("novoNome").value.trim();
+          const email = document.getElementById("novoEmail").value.trim();
+          const cpf = document.getElementById("novoCpf").value.trim();
+          const status = document.getElementById("novaSituacao").value;
+
+          // Valida se os três campos obrigatórios foram preenchidos.
+          if (nome === "" || email === "" || cpf === "") {
+              alert("Preencha todos os campos.");
+              return;
+          }
+
+          // Gera ID a partir do maior ID existente (ou 1 para uma lista vazia).
+          const novoId = usuarios.length > 0 ? Math.max(...usuarios.map(usuario => usuario.id)) + 1 : 1;
+
+          usuarios.push({ id: novoId, nome: nome, email: email, cpf: cpf, situacao: status });
+
+          // Restaura os filtros e atualiza a tabela.
+          filtro.value = "";
+          situacao.value = "todos";
+          mostrarUsuarios(usuarios);
+
+          // Limpa os campos do modal e redefine a situação padrão.
+          document.getElementById("novoNome").value = "";
+          document.getElementById("novoEmail").value = "";
+          document.getElementById("novoCpf").value = "";
+          document.getElementById("novaSituacao").value = "ativo";
+
+          // Fecha o modal depois de cadastrar.
+          const modal = bootstrap.Modal.getInstance(document.getElementById("modalNovoUsuario"));
+          modal.hide();
+      });
+
+      // EDITAR USUÁRIO: busca o registro e preenche os campos do modal.
+      function editarUsuario(id) {
+          const usuario = usuarios.find(usuario => usuario.id === id);
+          if (!usuario) { return; }
+
+          document.getElementById("editarId").value = usuario.id;
+          document.getElementById("editarNome").value = usuario.nome;
+          document.getElementById("editarEmail").value = usuario.email;
+          document.getElementById("editarCpf").value = usuario.cpf;
+          document.getElementById("editarSituacao").value = usuario.situacao;
+
+          // Abre o modal de edição preenchido.
+          const modal = new bootstrap.Modal(document.getElementById("modalEditar"));
+          modal.show();
+      }
+
+      // SALVAR EDIÇÃO: atualiza os valores do usuário e preserva os filtros atuais.
+      document.getElementById("salvarEdicao").addEventListener("click", function () {
+          const id = Number(document.getElementById("editarId").value);
+          const usuario = usuarios.find(usuario => usuario.id === id);
+          if (!usuario) { return; }
+
+          usuario.nome = document.getElementById("editarNome").value.trim();
+          usuario.email = document.getElementById("editarEmail").value.trim();
+          usuario.cpf = document.getElementById("editarCpf").value.trim();
+          usuario.situacao = document.getElementById("editarSituacao").value;
+          filtrarUsuarios(); // Atualiza a lista conforme os filtros ativos.
+
+          const modal = bootstrap.Modal.getInstance(document.getElementById("modalEditar"));
+          modal.hide();
+      });
+
+      // EXCLUIR USUÁRIO: solicita confirmação e remove o registro selecionado.
+      function excluirUsuario(id) {
+          const usuario = usuarios.find(usuario => usuario.id === id);
+          if (!usuario) { return; }
+
+          const confirmar = confirm(`Deseja realmente excluir o usuário "${usuario.nome}"?`);
+          if (!confirmar) { return; }
+
+          usuarios = usuarios.filter(usuario => usuario.id !== id); // Mantém todos, exceto o selecionado.
+          filtrarUsuarios(); // Atualiza a tabela.
+      }
+
+      // CARREGAMENTO INICIAL: apresenta os usuários existentes ao abrir a página.
+      mostrarUsuarios(usuarios);
+    </script>
+  </body>
+</html>
